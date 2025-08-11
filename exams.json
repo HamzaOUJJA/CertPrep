@@ -1,0 +1,802 @@
+[
+  {
+    "id": 1,
+    "title": "PCEP Practice Exam 1",
+    "description": "Basic Python concepts and syntax",
+    "timeLimit": 30,
+    "questions": [
+      {
+        "id": 1,
+        "text": "What is the output of the following Python code?",
+        "code": "print(2 + 3 * 4)",
+        "options": [
+          "20",
+          "14",
+          "24",
+          "10"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The multiplication operator (*) has higher precedence than addition (+). So, 3 * 4 is calculated first, which is 12. Then, 2 + 12 equals 14."
+      },
+      {
+        "id": 2,
+        "text": "Which of the following is a valid Python variable name?",
+        "code": null,
+        "options": [
+          "2my_var",
+          "my-var",
+          "_my_var",
+          "my var"
+        ],
+        "correctAnswer": 3,
+        "explanation": "Variable names in Python can start with a letter or an underscore (_), followed by letters, numbers, or underscores. They cannot start with a number, contain hyphens, or spaces."
+      },
+      {
+        "id": 3,
+        "text": "What keyword is used to define a function in Python?",
+        "code": null,
+        "options": [
+          "function",
+          "def",
+          "func",
+          "define"
+        ],
+        "correctAnswer": 2,
+        "explanation": "In Python, the 'def' keyword is used to define a function."
+      },
+      {
+        "id": 4,
+        "text": "What is the result of `type([])` in Python?",
+        "code": "print(type([]))",
+        "options": [
+          "<class 'tuple'>",
+          "<class 'dict'>",
+          "<class 'list'>",
+          "<class 'set'>"
+        ],
+        "correctAnswer": 3,
+        "explanation": "Square brackets `[]` are used to define a list in Python. Therefore, `type([])` returns `<class 'list'>`."
+      }
+      ,
+      {
+        "id": 5,
+        "text": "What is the output of `len('Python')`?",
+        "code": "print(len('Python'))",
+        "options": [
+          "6",
+          "5",
+          "7",
+          "Error"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The `len()` function returns the number of items in an object. The string 'Python' has 6 characters."
+      },
+      {
+        "id": 6,
+        "text": "How do you comment a single line in Python?",
+        "code": null,
+        "options": [
+          "// This is a comment",
+          "/* This is a comment */",
+          "# This is a comment",
+          ""
+        ],
+        "correctAnswer": 3,
+        "explanation": "In Python, a single-line comment starts with a hash symbol (#)."
+      },
+      {
+        "id": 7,
+        "text": "Which operator is used for exponentiation in Python?",
+        "code": null,
+        "options": [
+          "^",
+          "**",
+          "//",
+          "%"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The `**` operator is used for exponentiation (raising to a power) in Python. For example, `2 ** 3` is 8."
+      },
+      {
+        "id": 8,
+        "text": "What does `3 == 3.0` evaluate to in Python?",
+        "code": "print(3 == 3.0)",
+        "options": [
+          "True",
+          "False",
+          "Error",
+          "None"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Python performs implicit type conversion for comparison operations. An integer `3` is considered equal to a float `3.0`."
+      },
+      {
+        "id": 9,
+        "text": "How do you create an empty list in Python?",
+        "code": null,
+        "options": [
+          "list = {}",
+          "list = ()",
+          "list = []",
+          "list = new list()"
+        ],
+        "correctAnswer": 3,
+        "explanation": "An empty list in Python is created using square brackets: `[]`."
+      },
+      {
+        "id": 10,
+        "text": "What is the output of `True and False`?",
+        "code": "print(True and False)",
+        "options": [
+          "True",
+          "False",
+          "Error",
+          "None"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The `and` operator returns `True` if both operands are true, otherwise it returns `False`."
+      },
+      {
+        "id": 11,
+        "text": "Which of the following is used to check if an item is in a list?",
+        "code": null,
+        "options": [
+          "contains",
+          "has",
+          "in",
+          "exist"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The `in` keyword is used to check for membership in a sequence (like a list, tuple, or string). Example: `5 in [1, 2, 5]`."
+      },
+      {
+        "id": 12,
+        "text": "What is the correct way to print 'Hello, World!' in Python?",
+        "code": null,
+        "options": [
+          "console.log('Hello, World!')",
+          "print('Hello, World!')",
+          "echo 'Hello, World!'",
+          "System.out.println('Hello, World!')"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The `print()` function is used for output in Python."
+      },
+      {
+        "id": 13,
+        "text": "What does `None` represent in Python?",
+        "code": null,
+        "options": [
+          "An empty string",
+          "The boolean value False",
+          "The absence of a value",
+          "Zero"
+        ],
+        "correctAnswer": 3,
+        "explanation": "`None` is a special constant in Python that represents the absence of a value or a null value. It is similar to null in other programming languages."
+      },
+      {
+        "id": 14,
+        "text": "What is the data type of `(1, 2, 3)`?",
+        "code": "print(type((1, 2, 3)))",
+        "options": [
+          "<class 'list'>",
+          "<class 'tuple'>",
+          "<class 'set'>",
+          "<class 'dict'>"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Parentheses `()` are used to define a tuple in Python. Tuples are ordered, immutable sequences."
+      },
+      {
+        "id": 15,
+        "text": "Which of these is a mutable data type in Python?",
+        "code": null,
+        "options": [
+          "tuple",
+          "string",
+          "int",
+          "list"
+        ],
+        "correctAnswer": 4,
+        "explanation": "Lists are mutable, meaning their elements can be changed after creation. Tuples, strings, and integers are immutable."
+      },
+      {
+        "id": 16,
+        "text": "What is the purpose of the `if __name__ == '__main__':` block?",
+        "code": null,
+        "options": [
+          "It defines the main function of the program.",
+          "It ensures the code runs only when the script is executed directly, not when imported as a module.",
+          "It's a mandatory block for all Python programs.",
+          "It handles exceptions."
+        ],
+        "correctAnswer": 2,
+        "explanation": "This block is a common idiom in Python used to execute code only when the script is run directly, not when it's imported as a module into another script."
+      },
+      {
+        "id": 17,
+        "text": "What is the output of `'hello'.upper()`?",
+        "code": "print('hello'.upper())",
+        "options": [
+          "hello",
+          "HELLO",
+          "Hello",
+          "error"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The `.upper()` method returns a copy of the string with all characters converted to uppercase."
+      },
+      {
+        "id": 18,
+        "text": "Which loop is used to iterate over a sequence (like a list)?",
+        "code": null,
+        "options": [
+          "while loop",
+          "do-while loop",
+          "for loop",
+          "repeat loop"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The `for` loop in Python is typically used to iterate over the items of any sequence (list, tuple, string) or other iterable objects."
+      },
+      {
+        "id": 19,
+        "text": "What is the primary purpose of a Python dictionary?",
+        "code": null,
+        "options": [
+          "To store an ordered sequence of items.",
+          "To store unique items without any order.",
+          "To store data in key-value pairs.",
+          "To perform mathematical calculations efficiently."
+        ],
+        "correctAnswer": 3,
+        "explanation": "Dictionaries in Python store data values in key:value pairs. Each key must be unique, and values can be of any data type."
+      },
+      {
+        "id": 20,
+        "text": "How do you add an element to the end of a list named `my_list`?",
+        "code": null,
+        "options": [
+          "my_list.add(item)",
+          "my_list.insert_end(item)",
+          "my_list.append(item)",
+          "my_list.push(item)"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The `append()` method is used to add an item to the end of a list."
+      },
+      {
+        "id": 21,
+        "text": "What will `float(5)` return?",
+        "code": "print(float(5))",
+        "options": [
+          "5",
+          "5.0",
+          "'5'",
+          "Error"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The `float()` constructor converts an integer or a string representing a number into a floating-point number. `float(5)` converts the integer 5 to the float 5.0."
+      },
+      {
+        "id": 22,
+        "text": "Which of the following is NOT a built-in Python data type?",
+        "code": null,
+        "options": [
+          "int",
+          "float",
+          "char",
+          "bool"
+        ],
+        "correctAnswer": 3,
+        "explanation": "Python does not have a separate 'char' data type; individual characters are treated as strings of length 1. `int`, `float`, and `bool` are built-in types."
+      },
+      {
+        "id": 23,
+        "text": "How do you open a file named 'data.txt' for reading?",
+        "code": null,
+        "options": [
+          "open('data.txt', 'w')",
+          "open('data.txt', 'r')",
+          "read('data.txt')",
+          "file('data.txt')"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The `open()` function is used to open files. The second argument, 'r', specifies read mode."
+      },
+      {
+        "id": 24,
+        "text": "What is the output of `'Python'[1:4]`?",
+        "code": "print('Python'[1:4])",
+        "options": [
+          "yth",
+          "Pyth",
+          "ytho",
+          "Pyt"
+        ],
+        "correctAnswer": 1,
+        "explanation": "String slicing in Python uses `[start:end]`. The slice includes characters from `start` up to (but not including) `end`. So, `[1:4]` gets characters at index 1, 2, and 3: 'y', 't', 'h'."
+      },
+      {
+        "id": 25,
+        "text": "Which of the following is the correct way to import a module named 'math'?",
+        "code": null,
+        "options": [
+          "include math",
+          "using math",
+          "import math",
+          "require math"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The `import` keyword is used to bring modules into your Python script."
+      },
+      {
+        "id": 26,
+        "text": "What is the purpose of the `try-except` block in Python?",
+        "code": null,
+        "options": [
+          "To define a new function.",
+          "To create a conditional statement.",
+          "To handle errors and exceptions.",
+          "To define a loop."
+        ],
+        "correctAnswer": 3,
+        "explanation": "The `try-except` block is used for exception handling, allowing your program to gracefully manage errors that occur during execution."
+      },
+      {
+        "id": 27,
+        "text": "What will `print(round(3.7))` output?",
+        "code": "print(round(3.7))",
+        "options": [
+          "3",
+          "3.0",
+          "4",
+          "4.0"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The `round()` function rounds a number to the nearest integer. Since 3.7 is closer to 4 than 3, it rounds up to 4."
+      },
+      {
+        "id": 28,
+        "text": "Which built-in function is used to get input from the user?",
+        "code": null,
+        "options": [
+          "get_input()",
+          "read_line()",
+          "input()",
+          "prompt()"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The `input()` function is used to read a line from the console, which is then returned as a string."
+      },
+      {
+        "id": 29,
+        "text": "What does `x % y` (modulo operator) calculate?",
+        "code": null,
+        "options": [
+          "The quotient of x divided by y",
+          "The remainder of x divided by y",
+          "x raised to the power of y",
+          "x divided by y (float)"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The modulo operator (`%`) returns the remainder of the division of the first operand by the second."
+      },
+      {
+        "id": 30,
+        "text": "What is the output of `print(type('hello'))`?",
+        "code": "print(type('hello'))",
+        "options": [
+          "<class 'int'>",
+          "<class 'float'>",
+          "<class 'str'>",
+          "<class 'list'>"
+        ],
+        "correctAnswer": 3,
+        "explanation": "Single or double quotes are used to define strings in Python. Therefore, `type('hello')` returns `<class 'str'>`."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "PCEP Practice Exam 2",
+    "description": "Data types and operators",
+    "timeLimit": 30,
+    "questions": [
+      {
+        "id": 1,
+        "text": "Given `a = 10` and `b = 3`, what is `a // b`?",
+        "code": "a = 10\nb = 3\nprint(a // b)",
+        "options": [
+          "3.33",
+          "3",
+          "1",
+          "None"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The `//` operator performs floor division, which rounds the result down to the nearest whole number. 10 divided by 3 is approximately 3.33, so floor division results in 3."
+      },
+      {
+        "id": 2,
+        "text": "What will `int('5') + 2` result in?",
+        "code": "print(int('5') + 2)",
+        "options": [
+          "52",
+          "7",
+          "'52'",
+          "Error"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The `int()` function converts the string '5' to the integer 5. Then, 5 + 2 equals 7."
+      },
+      {
+        "id": 3,
+        "text": "Which comparison operator means 'not equal to'?",
+        "code": null,
+        "options": [
+          "=",
+          "==",
+          "!=",
+          "<>"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The `!=` operator is used to check if two values are not equal. `<>` is also a 'not equal to' operator, but it's deprecated in Python 3."
+      },
+      {
+        "id": 4,
+        "text": "What is the output of `print(type(5.0))`?",
+        "code": "print(type(5.0))",
+        "options": [
+          "<class 'int'>",
+          "<class 'float'>",
+          "<class 'str'>",
+          "<class 'decimal'>"
+        ],
+        "correctAnswer": 2,
+        "explanation": "A number with a decimal point, even if it's `.0`, is treated as a float data type in Python."
+      }
+      ,
+      {
+        "id": 5,
+        "text": "What is the result of `'hello' + 'world'`?",
+        "code": "print('hello' + 'world')",
+        "options": [
+          "hello world",
+          "helloworld",
+          "'hello' + 'world'",
+          "Error"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The `+` operator concatenates (joins) strings in Python. There is no space automatically added."
+      },
+      {
+        "id": 6,
+        "text": "If `x = 7`, what is `x %= 2`?",
+        "code": "x = 7\nx %= 2\nprint(x)",
+        "options": [
+          "3.5",
+          "1",
+          "0",
+          "2"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The `x %= 2` operator is equivalent to `x = x % 2`. `7 % 2` is the remainder when 7 is divided by 2, which is 1."
+      },
+      {
+        "id": 7,
+        "text": "What does `bool(0)` evaluate to?",
+        "code": "print(bool(0))",
+        "options": [
+          "True",
+          "False",
+          "None",
+          "Error"
+        ],
+        "correctAnswer": 2,
+        "explanation": "In Python, the boolean value of `0` (integer or float), empty sequences (`''`, `[]`, `()`), and empty mappings (`{}`) is `False`. All other values are `True`."
+      },
+      {
+        "id": 8,
+        "text": "Given `a = [1, 2, 3]`, what is `a * 2`?",
+        "code": "a = [1, 2, 3]\nprint(a * 2)",
+        "options": [
+          "[2, 4, 6]",
+          "[1, 2, 3, 1, 2, 3]",
+          "Error",
+          "None"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Multiplying a list by an integer `n` repeats the list `n` times. So, `[1, 2, 3] * 2` becomes `[1, 2, 3, 1, 2, 3]`."
+      },
+      {
+        "id": 9,
+        "text": "Which of these operators has the highest precedence?",
+        "code": null,
+        "options": [
+          "+",
+          "*",
+          "==",
+          "="
+        ],
+        "correctAnswer": 2,
+        "explanation": "In Python, multiplication (`*`) has higher precedence than addition (`+`) and comparison (`==`). Assignment (`=`) has the lowest precedence."
+      },
+      {
+        "id": 10,
+        "text": "What is the result of `2 ** 3`?",
+        "code": "print(2 ** 3)",
+        "options": [
+          "6",
+          "8",
+          "9",
+          "5"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The `**` operator is the exponentiation operator. `2 ** 3` means 2 raised to the power of 3, which is 2 * 2 * 2 = 8."
+      },
+      {
+        "id": 11,
+        "text": "If `x = '5'`, what is `x + '2'`?",
+        "code": "x = '5'\nprint(x + '2')",
+        "options": [
+          "7",
+          "'7'",
+          "'52'",
+          "Error"
+        ],
+        "correctAnswer": 3,
+        "explanation": "When the `+` operator is used with strings, it performs string concatenation (joining them). So, '5' + '2' becomes '52'."
+      },
+      {
+        "id": 12,
+        "text": "What is the output of `(5 > 3) and (2 < 1)`?",
+        "code": "print((5 > 3) and (2 < 1))",
+        "options": [
+          "True",
+          "False",
+          "Error",
+          "None"
+        ],
+        "correctAnswer": 2,
+        "explanation": "`5 > 3` is `True`. `2 < 1` is `False`. `True and False` evaluates to `False`."
+      },
+      {
+        "id": 13,
+        "text": "How can you convert an integer `num` to a string?",
+        "code": null,
+        "options": [
+          "str(num)",
+          "string(num)",
+          "num.to_string()",
+          "convert_to_str(num)"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The `str()` function is used to convert other data types into a string representation."
+      },
+      {
+        "id": 14,
+        "text": "What is the data type of `{1: 'one', 2: 'two'}`?",
+        "code": "print(type({1: 'one', 2: 'two'}))",
+        "options": [
+          "<class 'list'>",
+          "<class 'tuple'>",
+          "<class 'set'>",
+          "<class 'dict'>"
+        ],
+        "correctAnswer": 4,
+        "explanation": "Curly braces `{}` with key:value pairs define a dictionary in Python."
+      },
+      {
+        "id": 15,
+        "text": "What is `abs(-15)`?",
+        "code": "print(abs(-15))",
+        "options": [
+          "-15",
+          "15",
+          "0",
+          "Error"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The `abs()` function returns the absolute value of a number, which is its distance from zero. So, `abs(-15)` is 15."
+      },
+      {
+        "id": 16,
+        "text": "Which operator performs logical OR?",
+        "code": null,
+        "options": [
+          "||",
+          "OR",
+          "or",
+          "&&"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The keyword `or` is the logical OR operator in Python."
+      },
+      {
+        "id": 17,
+        "text": "What is the result of `len([1, [2, 3], 4])`?",
+        "code": "print(len([1, [2, 3], 4]))",
+        "options": [
+          "4",
+          "3",
+          "5",
+          "Error"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The `len()` function counts top-level elements. In `[1, [2, 3], 4]`, there are three elements: the integer 1, the list `[2, 3]`, and the integer 4."
+      },
+      {
+        "id": 18,
+        "text": "What is the output of `int(3.9)`?",
+        "code": "print(int(3.9))",
+        "options": [
+          "3.9",
+          "3",
+          "4",
+          "Error"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The `int()` function truncates (cuts off) the decimal part of a float, converting it to an integer. It does not round."
+      },
+      {
+        "id": 19,
+        "text": "What does the `is` operator check?",
+        "code": null,
+        "options": [
+          "If two values are equal",
+          "If two variables refer to the same object in memory",
+          "If two values are of the same type",
+          "If two values are similar"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The `is` operator checks for object identity (whether two variables point to the exact same object in memory), whereas `==` checks for value equality."
+      },
+      {
+        "id": 20,
+        "text": "Given `s = 'Python'`, what is `s[0]`?",
+        "code": "s = 'Python'\nprint(s[0])",
+        "options": [
+          "P",
+          "p",
+          "Y",
+          "Error"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Strings in Python are zero-indexed, meaning the first character is at index 0."
+      },
+      {
+        "id": 21,
+        "text": "Which of these is used for multi-line comments in Python (by convention)?",
+        "code": null,
+        "options": [
+          "// multi-line comment //",
+          "''' multi-line comment '''",
+          "/* multi-line comment */",
+          "## multi-line comment ##"
+        ],
+        "correctAnswer": 2,
+        "explanation": "While Python doesn't have true multi-line comment syntax, triple single or double quotes (`'''` or `\"\"\"`) are often used for multi-line strings, which are ignored if not assigned to a variable, effectively serving as comments or docstrings."
+      },
+      {
+        "id": 22,
+        "text": "What is the output of `print(type({1, 2, 3}))`?",
+        "code": "print(type({1, 2, 3}))",
+        "options": [
+          "<class 'list'>",
+          "<class 'tuple'>",
+          "<class 'set'>",
+          "<class 'dict'>"
+        ],
+        "correctAnswer": 3,
+        "explanation": "Curly braces `{}` used without key-value pairs define a set in Python. Sets are unordered collections of unique elements."
+      },
+      {
+        "id": 23,
+        "text": "What is the result of `10 / 3` in Python 3?",
+        "code": "print(10 / 3)",
+        "options": [
+          "3",
+          "3.33",
+          "3.3333333333333335",
+          "Error"
+        ],
+        "correctAnswer": 3,
+        "explanation": "In Python 3, the `/` operator performs float division, always returning a float result. The exact float representation of 10/3 is 3.3333333333333335 due to floating-point precision."
+      },
+      {
+        "id": 24,
+        "text": "Which operator checks if a value is NOT present in a sequence?",
+        "code": null,
+        "options": [
+          "not_in",
+          "exclude",
+          "not in",
+          "does not contain"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The `not in` operator is used to check for non-membership in a sequence. Example: `5 not in [1, 2, 3]`."
+      },
+      {
+        "id": 25,
+        "text": "What is the output of `print(max(1, 5, 2))`?",
+        "code": "print(max(1, 5, 2))",
+        "options": [
+          "1",
+          "2",
+          "5",
+          "Error"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The `max()` function returns the largest item in an iterable or the largest of two or more arguments."
+      },
+      {
+        "id": 26,
+        "text": "Given `msg = 'hello'`, what is `msg.replace('l', 'x')`?",
+        "code": "msg = 'hello'\nprint(msg.replace('l', 'x'))",
+        "options": [
+          "hexxo",
+          "hexlo",
+          "helxo",
+          "error"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The `replace()` method replaces all occurrences of a specified substring with another substring. Both 'l's are replaced by 'x'."
+      },
+      {
+        "id": 27,
+        "text": "What is the result of `min([10, 20, 5])`?",
+        "code": "print(min([10, 20, 5]))",
+        "options": [
+          "10",
+          "20",
+          "5",
+          "Error"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The `min()` function returns the smallest item in an iterable."
+      },
+      {
+        "id": 28,
+        "text": "What is the purpose of the `del` keyword?",
+        "code": null,
+        "options": [
+          "To delete a file.",
+          "To delete a variable, element from a list, or an item from a dictionary.",
+          "To declare a deleted function.",
+          "To clear the console."
+        ],
+        "correctAnswer": 2,
+        "explanation": "The `del` keyword is used to delete objects in Python. It can be used to remove variable definitions, list elements, or dictionary items."
+      },
+      {
+        "id": 29,
+        "text": "Which of these is a Python assignment operator?",
+        "code": null,
+        "options": [
+          "==",
+          "=",
+          "===",
+          "!="
+        ],
+        "correctAnswer": 2,
+        "explanation": "The `=` operator is the basic assignment operator, used to assign a value to a variable. `==` is a comparison operator."
+      },
+      {
+        "id": 30,
+        "text": "What is the output of `bool('')`?",
+        "code": "print(bool(''))",
+        "options": [
+          "True",
+          "False",
+          "None",
+          "Error"
+        ],
+        "correctAnswer": 2,
+        "explanation": "An empty string `''` is considered 'falsy' in Python, meaning its boolean evaluation is `False`."
+      }
+    ]
+  }
+  
+
+]

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CertPrep - Certification Preparation Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom styles */
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.5s ease;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+        .exam-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .badge-pulse {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Navigation -->
+    <nav class="bg-indigo-700 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-certificate text-2xl"></i>
+                <span class="text-xl font-bold">CertPrep</span>
+            </div>
+            <div class="hidden md:flex space-x-6">
+                <a href="#" class="hover:text-indigo-200 font-medium">Dashboard</a>
+                <a href="#" class="hover:text-indigo-200">Certifications</a>
+                <a href="#" class="hover:text-indigo-200">Progress</a>
+                <a href="#" class="hover:text-indigo-200">Account</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button class="bg-white text-indigo-700 px-4 py-2 rounded-md font-medium hover:bg-indigo-100 transition">
+                    Upgrade
+                </button>
+                <div class="w-8 h-8 rounded-full bg-indigo-500 flex items-center justify-center">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+            <button class="md:hidden text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8">
+        <!-- Welcome Banner -->
+        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-xl p-6 text-white mb-8 shadow-lg">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold mb-2">Welcome back, Alex!</h1>
+                    <p class="opacity-90">Continue your certification journey. You're making great progress!</p>
+                </div>
+                <div class="mt-4 md:mt-0 flex items-center space-x-3">
+                    <div class="relative w-16 h-16">
+                        <svg class="w-full h-full" viewBox="0 0 36 36">
+                            <path
+                                d="M18 2.0845
+                                    a 15.9155 15.9155 0 0 1 0 31.831
+                                    a 15.9155 15.9155 0 0 1 0 -31.831"
+                                fill="none"
+                                stroke="rgba(255,255,255,0.2)"
+                                stroke-width="3"
+                            />
+                            <path
+                                class="progress-ring__circle"
+                                d="M18 2.0845
+                                    a 15.9155 15.9155 0 0 1 0 31.831
+                                    a 15.9155 15.9155 0 0 1 0 -31.831"
+                                fill="none"
+                                stroke="white"
+                                stroke-width="3"
+                                stroke-dasharray="65, 100"
+                            />
+                        </svg>
+                        <div class="absolute inset-0 flex items-center justify-center text-xs font-bold">65%</div>
+                    </div>
+                    <span class="text-sm">Overall Progress</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Certifications Section -->
+        <div class="mb-10">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Your Certifications</h2>
+                <div class="flex space-x-2">
+                    <button class="px-3 py-1 bg-gray-200 rounded-md text-sm">All</button>
+                    <button class="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-md text-sm">Active</button>
+                    <button class="px-3 py-1 bg-gray-200 rounded-md text-sm">Completed</button>
+                </div>
+            </div>
+
+            <!-- Certification Tabs -->
+            <div class="flex overflow-x-auto pb-2 mb-6 scrollbar-hide">
+                <button class="px-4 py-2 bg-indigo-600 text-white rounded-md mr-2 whitespace-nowrap">PCEP</button>
+                <button class="px-4 py-2 bg-gray-200 rounded-md mr-2 whitespace-nowrap">PCAP</button>
+                <button class="px-4 py-2 bg-gray-200 rounded-md mr-2 whitespace-nowrap">OCA</button>
+                <button class="px-4 py-2 bg-gray-200 rounded-md mr-2 whitespace-nowrap">OCP</button>
+                <button class="px-4 py-2 bg-gray-200 rounded-md mr-2 whitespace-nowrap">PCPP</button>
+                <button class="px-4 py-2 bg-gray-200 rounded-md whitespace-nowrap">PL-300</button>
+            </div>
+
+            <!-- Exams Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Exam Card 1 - Free, Taken, Passed -->
+                <div class="exam-card bg-white rounded-xl shadow-md p-6 border-l-4 border-green-500 transition duration-300">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="font-bold text-lg text-gray-800">PCEP Practice Exam #1</h3>
+                        <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">Free</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">30 multiple-choice questions covering all PCEP topics</p>
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-10 h-10 flex items-center justify-center rounded-full bg-green-100 text-green-700">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">Last attempt</p>
+                                <p class="font-medium text-green-700">Passed (85%)</p>
+                            </div>
+                        </div>
+                        <button class="px-4 py-2 bg-indigo-600 text-white rounded-md text-sm hover:bg-indigo-700">
+                            Retake
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Exam Card 2 - Free, Taken, Failed -->
+                <div class="exam-card bg-white rounded-xl shadow-md p-6 border-l-4 border-red-500 transition duration-300">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="font-bold text-lg text-gray-800">PCEP Practice Exam #2</h3>
+                        <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">Free</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">30 multiple-choice questions covering all PCEP topics</p>
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-10 h-10 flex items-center justify-center rounded-full bg-red-100 text-red-700">
+                                <i class="fas fa-times"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">Last attempt</p>
+                                <p class="font-medium text-red-700">Failed (72%)</p>
+                            </div>
+                        </div>
+                        <button class="px-4 py-2 bg-indigo-600 text-white rounded-md text-sm hover:bg-indigo-700">
+                            Retake
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Exam Card 3 - Free, Not Taken -->
+                <div class="exam-card bg-white rounded-xl shadow-md p-6 border-l-4 border-indigo-500 transition duration-300">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="font-bold text-lg text-gray-800">PCEP Practice Exam #3</h3>
+                        <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">Free</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">30 multiple-choice questions covering all PCEP topics</p>
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-700">
+                                <i class="fas fa-ellipsis-h"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">Status</p>
+                                <p class="font-medium text-gray-700">Not taken</p>
+                            </div>
+                        </div>
+                        <button class="px-4 py-2 bg-indigo-600 text-white rounded-md text-sm hover:bg-indigo-700">
+                            Start
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Exam Card 4 - Premium, Taken, Passed -->
+                <div class="exam-card bg-white rounded-xl shadow-md p-6 border-l-4 border-purple-500 transition duration-300">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="font-bold text-lg text-gray-800">PCEP Premium Exam #1</h3>
+                        <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded-full flex items-center">
+                            <i class="fas fa-crown text-xs mr-1"></i> Premium
+                        </span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">Advanced 30 multiple-choice questions with detailed explanations</p>
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-10 h-10 flex items-center justify-center rounded-full bg-green-100 text-green-700">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">Last attempt</p>
+                                <p class="font-medium text-green-700">Passed (92%)</p>
+                            </div>
+                        </div>
+                        <button class="px-4 py-2 bg-indigo-600 text-white rounded-md text-sm hover:bg-indigo-700">
+                            Retake
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Exam Card 5 - Premium, Not Taken -->
+                <div class="exam-card bg-white rounded-xl shadow-md p-6 border-l-4 border-indigo-500 transition duration-300 relative">
+                    <div class="absolute top-2 right-2">
+                        <span class="badge-pulse bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded-full flex items-center">
+                            <i class="fas fa-bolt text-xs mr-1"></i> Recommended
+                        </span>
+                    </div>
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="font-bold text-lg text-gray-800">PCEP Premium Exam #2</h3>
+                        <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded-full flex items-center">
+                            <i class="fas fa-crown text-xs mr-1"></i> Premium
+                        </span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">Advanced 30 multiple-choice questions with detailed explanations</p>
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-700">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">Status</p>
+                                <p class="font-medium text-gray-700">Locked</p>
+                            </div>
+                        </div>
+                        <button class="px-4 py-2 bg-purple-600 text-white rounded-md text-sm hover:bg-purple-700 flex items-center">
+                            <i class="fas fa-crown mr-2"></i> Unlock
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Exam Card 6 - Premium, Not Taken -->
+                <div class="exam-card bg-white rounded-xl shadow-md p-6 border-l-4 border-indigo-500 transition duration-300">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="font-bold text-lg text-gray-800">PCEP Premium Exam #3</h3>
+                        <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded-full flex items-center">
+                            <i class="fas fa-crown text-xs mr-1"></i> Premium
+                        </span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">Advanced 30 multiple-choice questions with detailed explanations</p>
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-700">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">Status</p>
+                                <p class="font-medium text-gray-700">Locked</p>
+                            </div>
+                        </div>
+                        <button class="px-4 py-2 bg-purple-600 text-white rounded-md text-sm hover:bg-purple-700 flex items-center">
+                            <i class="fas fa-crown mr-2"></i> Unlock
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Overview -->
+        <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+            <h2 class="text-xl font-bold text-gray-800 mb-6">PCEP Progress Overview</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-indigo-50 rounded-lg p-4">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-medium text-gray-700">Exams Completed</h3>
+                        <i class="fas fa-check-circle text-indigo-600"></i>
+                    </div>
+                    <p class="text-3xl font-bold text-indigo-700">3/10</p>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5 mt-2">
+                        <div class="bg-indigo-600 h-2.5 rounded-full" style="width: 30%"></div>
+                    </div>
+                </div>
+                <div class="bg-green-50 rounded-lg p-4">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-medium text-gray-700">Pass Rate</h3>
+                        <i class="fas fa-chart-line text-green-600"></i>
+                    </div>
+                    <p class="text-3xl font-bold text-green-700">67%</p>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5 mt-2">
+                        <div class="bg-green-600 h-2.5 rounded-full" style="width: 67%"></div>
+                    </div>
+                </div>
+                <div class="bg-purple-50 rounded-lg p-4">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-medium text-gray-700">Avg. Score</h3>
+                        <i class="fas fa-star text-purple-600"></i>
+                    </div>
+                    <p class="text-3xl font-bold text-purple-700">78%</p>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5 mt-2">
+                        <div class="bg-purple-600 h-2.5 rounded-full" style="width: 78%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="bg-white rounded-xl shadow-md p-6">
+            <h2 class="text-xl font-bold text-gray-800 mb-6">Recent Activity</h2>
+            <div class="space-y-4">
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 mr-3 mt-1">
+                        <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-green-600">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-medium text-gray-900">
+                            Completed PCEP Premium Exam #1 with 92% score
+                        </p>
+                        <p class="text-sm text-gray-500">
+                            Yesterday at 3:45 PM
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 mr-3 mt-1">
+                        <div class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center text-red-600">
+                            <i class="fas fa-times"></i>
+                        </div>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-medium text-gray-900">
+                            Attempted PCEP Practice Exam #2 with 72% score
+                        </p>
+                        <p class="text-sm text-gray-500">
+                            2 days ago at 10:30 AM
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 mr-3 mt-1">
+                        <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-green-600">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-medium text-gray-900">
+                            Completed PCEP Practice Exam #1 with 85% score
+                        </p>
+                        <p class="text-sm text-gray-500">
+                            5 days ago at 4:20 PM
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 border-t mt-12">
+        <div class="container mx-auto px-4 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">CertPrep</h3>
+                    <p class="text-gray-600 text-sm">
+                        Your one-stop platform for certification preparation. Ace your exams with our comprehensive practice tests.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Certifications</h3>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li><a href="#" class="hover:text-indigo-600">PCEP</a></li>
+                        <li><a href="#" class="hover:text-indigo-600">PCAP</a></li>
+                        <li><a href="#" class="hover:text-indigo-600">OCA</a></li>
+                        <li><a href="#" class="hover:text-indigo-600">OCP</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Resources</h3>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li><a href="#" class="hover:text-indigo-600">Blog</a></li>
+                        <li><a href="#" class="hover:text-indigo-600">Study Guides</a></li>
+                        <li><a href="#" class="hover:text-indigo-600">FAQ</a></li>
+                        <li><a href="#" class="hover:text-indigo-600">Support</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Subscribe</h3>
+                    <p class="text-gray-600 text-sm mb-4">
+                        Get the latest tips and updates delivered to your inbox.
+                    </p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="px-3 py-2 border rounded-l-md focus:outline-none focus:ring-1 focus:ring-indigo-500 w-full">
+                        <button class="bg-indigo-600 text-white px-4 py-2 rounded-r-md hover:bg-indigo-700">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t mt-8 pt-8 text-sm text-gray-500 flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    © 2023 CertPrep. All rights reserved.
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-indigo-600">Terms</a>
+                    <a href="#" class="hover:text-indigo-600">Privacy</a>
+                    <a href="#" class="hover:text-indigo-600">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple script to handle exam card clicks
+        document.addEventListener('DOMContentLoaded', function() {
+            const examCards = document.querySelectorAll('.exam-card');
+            
+            examCards.forEach(card => {
+                card.addEventListener('click', function(e) {
+                    // Don't navigate if the click was on a button inside the card
+                    if (!e.target.closest('button')) {
+                        console.log('Navigating to exam...');
+                        // In a real app, you would navigate to the exam page
+                        // window.location.href = '/exam/1';
+                    }
+                });
+            });
+            
+            // Simulate loading data
+            setTimeout(() => {
+                const loadingElements = document.querySelectorAll('.loading-placeholder');
+                loadingElements.forEach(el => {
+                    el.classList.remove('animate-pulse');
+                    el.classList.remove('bg-gray-200');
+                });
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

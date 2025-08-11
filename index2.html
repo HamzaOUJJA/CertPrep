@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CertPrep - Certification Preparation Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4F46E5',
+                        secondary: '#10B981',
+                        dark: '#1F2937',
+                        light: '#F9FAFB',
+                        danger: '#EF4444',
+                        warning: '#F59E0B',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .exam-card {
+            transition: all 0.3s ease;
+        }
+        .exam-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.5s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+        .badge {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i class="fas fa-certificate text-primary text-2xl mr-2"></i>
+                        <span class="text-xl font-bold text-gray-900">CertPrep</span>
+                    </div>
+                    <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
+                        <a href="#" class="border-primary text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+                            Dashboard
+                        </a>
+                        <a href="#" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+                            Certifications
+                        </a>
+                        <a href="#" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+                            Pricing
+                        </a>
+                    </div>
+                </div>
+                <div class="hidden sm:ml-6 sm:flex sm:items-center">
+                    <button class="bg-primary hover:bg-indigo-700 text-white px-4 py-2 rounded-md text-sm font-medium">
+                        Upgrade to Premium
+                    </button>
+                    <div class="ml-3 relative">
+                        <div>
+                            <button class="bg-white rounded-full flex text-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+                                <span class="sr-only">Open user menu</span>
+                                <div class="h-8 w-8 rounded-full bg-primary text-white flex items-center justify-center">
+                                    <span class="text-sm font-medium">JD</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="-mr-2 flex items-center sm:hidden">
+                    <button type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary">
+                        <span class="sr-only">Open main menu</span>
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <div class="bg-primary">
+        <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
+                <div>
+                    <h1 class="text-3xl font-bold text-white">Certification Dashboard</h1>
+                    <p class="mt-2 text-indigo-100">Track your progress and prepare for your next certification exam</p>
+                </div>
+                <div class="mt-4 md:mt-0">
+                    <div class="bg-white rounded-lg shadow p-4">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 bg-indigo-100 rounded-full p-3">
+                                <i class="fas fa-trophy text-primary text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-sm font-medium text-gray-500">Certifications in progress</h3>
+                                <p class="text-lg font-semibold text-gray-900">3</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Certification Tabs -->
+        <div class="border-b border-gray-200">
+            <nav class="-mb-px flex space-x-8">
+                <a href="#" class="border-primary text-primary whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">
+                    All Certifications
+                </a>
+                <a href="#" class="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">
+                    Python Institute
+                </a>
+                <a href="#" class="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">
+                    Oracle
+                </a>
+                <a href="#" class="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">
+                    Microsoft
+                </a>
+            </nav>
+        </div>
+
+        <!-- Certification Sections -->
+        <div class="mt-8">
+            <h2 class="text-xl font-bold text-gray-900 mb-6">Python Institute Certifications</h2>
+            
+            <!-- PCEP Exam Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Exam Card 1 (Free, Taken, Passed) -->
+                <div class="exam-card bg-white rounded-lg shadow overflow-hidden border border-gray-200">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-lg font-medium text-gray-900">PCEP Exam #1</h3>
+                                <p class="mt-1 text-sm text-gray-500">30 questions • 45 minutes</p>
+                            </div>
+                            <div>
+                                <span class="badge bg-green-100 text-green-800">Free</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="relative w-12 h-12">
+                                    <svg class="w-full h-full" viewBox="0 0 36 36">
+                                        <path
+                                            d="M18 2.0845
+                                                a 15.9155 15.9155 0 0 1 0 31.831
+                                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                                            fill="none"
+                                            stroke="#E5E7EB"
+                                            stroke-width="3"
+                                        />
+                                        <path
+                                            class="progress-ring__circle"
+                                            stroke-dasharray="90, 100"
+                                            d="M18 2.0845
+                                                a 15.9155 15.9155 0 0 1 0 31.831
+                                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                                            fill="none"
+                                            stroke="#10B981"
+                                            stroke-width="3"
+                                        />
+                                    </svg>
+                                    <div class="absolute inset-0 flex items-center justify-center">
+                                        <span class="text-xs font-bold text-gray-900">90%</span>
+                                    </div>
+                                </div>
+                                <div class="ml-3">
+                                    <span class="text-xs font-medium text-gray-500">Score</span>
+                                    <p class="text-sm font-medium text-gray-900">27/30</p>
+                                </div>
+                            </div>
+                            <span class="badge bg-green-100 text-green-800">Passed</span>
+                        </div>
+                        <div class="mt-4">
+                            <button class="w-full bg-primary hover:bg-indigo-700 text-white py-2 px-4 rounded-md text-sm font-medium">
+                                Review Exam
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exam Card 2 (Free, Taken, Failed) -->
+                <div class="exam-card bg-white rounded-lg shadow overflow-hidden border border-gray-200">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-lg font-medium text-gray-900">PCEP Exam #2</h3>
+                                <p class="mt-1 text-sm text-gray-500">30 questions • 45 minutes</p>
+                            </div>
+                            <div>
+                                <span class="badge bg-green-100 text-green-800">Free</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="relative w-12 h-12">
+                                    <svg class="w-full h-full" viewBox="0 0 36 36">
+                                        <path
+                                            d="M18 2.0845
+                                                a 15.9155 15.9155 0 0 1 0 31.831
+                                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                                            fill="none"
+                                            stroke="#E5E7EB"
+                                            stroke-width="3"
+                                        />
+                                        <path
+                                            class="progress-ring__circle"
+                                            stroke-dasharray="70, 100"
+                                            d="M18 2.0845
+                                                a 15.9155 15.9155 0 0 1 0 31.831
+                                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                                            fill="none"
+                                            stroke="#F59E0B"
+                                            stroke-width="3"
+                                        />
+                                    </svg>
+                                    <div class="absolute inset-0 flex items-center justify-center">
+                                        <span class="text-xs font-bold text-gray-900">70%</span>
+                                    </div>
+                                </div>
+                                <div class="ml-3">
+                                    <span class="text-xs font-medium text-gray-500">Score</span>
+                                    <p class="text-sm font-medium text-gray-900">21/30</p>
+                                </div>
+                            </div>
+                            <span class="badge bg-red-100 text-red-800">Failed</span>
+                        </div>
+                        <div class="mt-4">
+                            <button class="w-full bg-primary hover:bg-indigo-700 text-white py-2 px-4 rounded-md text-sm font-medium">
+                                Retake Exam
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exam Card 3 (Premium, Not Taken) -->
+                <div class="exam-card bg-white rounded-lg shadow overflow-hidden border border-gray-200">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-lg font-medium text-gray-900">PCEP Exam #3</h3>
+                                <p class="mt-1 text-sm text-gray-500">30 questions • 45 minutes</p>
+                            </div>
+                            <div>
+                                <span class="badge bg-purple-100 text-purple-800">Premium</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="relative w-12 h-12">
+                                    <svg class="w-full h-full" viewBox="0 0 36 36">
+                                        <path
+                                            d="M18 2.0845
+                                                a 15.9155 15.9155 0 0 1 0 31.831
+                                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                                            fill="none"
+                                            stroke="#E5E7EB"
+                                            stroke-width="3"
+                                        />
+                                        <path
+                                            class="progress-ring__circle"
+                                            stroke-dasharray="0, 100"
+                                            d="M18 2.0845
+                                                a 15.9155 15.9155 0 0 1 0 31.831
+                                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                                            fill="none"
+                                            stroke="#4F46E5"
+                                            stroke-width="3"
+                                        />
+                                    </svg>
+                                    <div class="absolute inset-0 flex items-center justify-center">
+                                        <span class="text-xs font-bold text-gray-900">0%</span>
+                                    </div>
+                                </div>
+                                <div class="ml-3">
+                                    <span class="text-xs font-medium text-gray-500">Score</span>
+                                    <p class="text-sm font-medium text-gray-900">Not taken</p>
+                                </div>
+                            </div>
+                            <span class="badge bg-gray-100 text-gray-800">Pending</span>
+                        </div>
+                        <div class="mt-4">
+                            <button class="w-full bg-primary hover:bg-indigo-700 text-white py-2 px-4 rounded-md text-sm font-medium">
+                                Start Exam
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PCAP Section -->
+        <div class="mt-12">
+            <h2 class="text-xl font-bold text-gray-900 mb-6">PCAP - Certified Associate in Python Programming</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Exam Card 4 (Premium, Taken, Passed) -->
+                <div class="exam-card bg-white rounded-lg shadow overflow-hidden border border-gray-200">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-lg font-medium text-gray-900">PCAP Exam #1</h3>
+                                <p class="mt-1 text-sm text-gray-500">30 questions • 60 minutes</p>
+                            </div>
+                            <div>
+                                <span class="badge bg-purple-100 text-purple-800">Premium</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="relative w-12 h-12">
+                                    <svg class="w-full h-full" viewBox="0 0 36 36">
+                                        <path
+                                            d="M18 2.0845
+                                                a 15.9155 15.9155 0 0 1 0 31.831
+                                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                                            fill="none"
+                                            stroke="#E5E7EB"
+                                            stroke-width="3"
+                                        />
+                                        <path
+                                            class="progress-ring__circle"
+                                            stroke-dasharray="85, 100"
+                                            d="M18 2.0845
+                                                a 15.9155 15.9155 0 0 1 0 31.831
+                                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                                            fill="none"
+                                            stroke="#10B981"
+                                            stroke-width="3"
+                                        />
+                                    </svg>
+                                    <div class="absolute inset-0 flex items-center justify-center">
+                                        <span class="text-xs font-bold text-gray-900">85%</span>
+                                    </div>
+                                </div>
+                                <div class="ml-3">
+                                    <span class="text-xs font-medium text-gray-500">Score</span>
+                                    <p class="text-sm font-medium text-gray-900">25.5/30</p>
+                                </div>
+                            </div>
+                            <span class="badge bg-green-100 text-green-800">Passed</span>
+                        </div>
+                        <div class="mt-4">
+                            <button class="w-full bg-primary hover:bg-indigo-700 text-white py-2 px-4 rounded-md text-sm font-medium">
+                                Review Exam
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exam Card 5 (Free, Not Taken) -->
+                <div class="exam-card bg-white rounded-lg shadow overflow-hidden border border-gray-200">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-lg font-medium text-gray-900">PCAP Exam #2</h3>
+                                <p class="mt-1 text-sm text-gray-500">30 questions • 60 minutes</p>
+                            </div>
+                            <div>
+                                <span class="badge bg-green-100 text-green-800">Free</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="relative w-12 h-12">
+                                    <svg class="w-full h-full" viewBox="0 0 36 36">
+                                        <path
+                                            d="M18 2.0845
+                                                a 15.9155 15.9155 0 0 1 0 31.831
+                                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                                            fill="none"
+                                            stroke="#E5E7EB"
+                                            stroke-width="3"
+                                        />
+                                        <path
+                                            class="progress-ring__circle"
+                                            stroke-dasharray="0, 100"
+                                            d="M18 2.0845
+                                                a 15.9155 15.9155 0 0 1 0 31.831
+                                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                                            fill="none"
+                                            stroke="#4F46E5"
+                                            stroke-width="3"
+                                        />
+                                    </svg>
+                                    <div class="absolute inset-0 flex items-center justify-center">
+                                        <span class="text-xs font-bold text-gray-900">0%</span>
+                                    </div>
+                                </div>
+                                <div class="ml-3">
+                                    <span class="text-xs font-medium text-gray-500">Score</span>
+                                    <p class="text-sm font-medium text-gray-900">Not taken</p>
+                                </div>
+                            </div>
+                            <span class="badge bg-gray-100 text-gray-800">Pending</span>
+                        </div>
+                        <div class="mt-4">
+                            <button class="w-full bg-primary hover:bg-indigo-700 text-white py-2 px-4 rounded-md text-sm font-medium">
+                                Start Exam
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Oracle Certifications Section -->
+        <div class="mt-12">
+            <h2 class="text-xl font-bold text-gray-900 mb-6">Oracle Certifications</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- OCA Exam Card -->
+                <div class="exam-card bg-white rounded-lg shadow overflow-hidden border border-gray-200">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-lg font-medium text-gray-900">OCA Exam #1</h3>
+                                <p class="mt-1 text-sm text-gray-500">30 questions • 90 minutes</p>
+                            </div>
+                            <div>
+                                <span class="badge bg-purple-100 text-purple-800">Premium</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="relative w-12 h-12">
+                                    <svg class="w-full h-full" viewBox="0 0 36 36">
+                                        <path
+                                            d="M18 2.0845
+                                                a 15.9155 15.9155 0 0 1 0 31.831
+                                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                                            fill="none"
+                                            stroke="#E5E7EB"
+                                            stroke-width="3"
+                                        />
+                                        <path
+                                            class="progress-ring__circle"
+                                            stroke-dasharray="82, 100"
+                                            d="M18 2.0845
+                                                a 15.9155 15.9155 0 0 1 0 31.831
+                                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                                            fill="none"
+                                            stroke="#10B981"
+                                            stroke-width="3"
+                                        />
+                                    </svg>
+                                    <div class="absolute inset-0 flex items-center justify-center">
+                                        <span class="text-xs font-bold text-gray-900">82%</span>
+                                    </div>
+                                </div>
+                                <div class="ml-3">
+                                    <span class="text-xs font-medium text-gray-500">Score</span>
+                                    <p class="text-sm font-medium text-gray-900">24.6/30</p>
+                                </div>
+                            </div>
+                            <span class="badge bg-green-100 text-green-800">Passed</span>
+                        </div>
+                        <div class="mt-4">
+                            <button class="w-full bg-primary hover:bg-indigo-700 text-white py-2 px-4 rounded-md text-sm font-medium">
+                                Review Exam
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OCP Exam Card -->
+                <div class="exam-card bg-white rounded-lg shadow overflow-hidden border border-gray-200">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-lg font-medium text-gray-900">OCP Exam #1</h3>
+                                <p class="mt-1 text-sm text-gray-500">30 questions • 120 minutes</p>
+                            </div>
+                            <div>
+                                <span class="badge bg-purple-100 text-purple-800">Premium</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="relative w-12 h-12">
+                                    <svg class="w-full h-full" viewBox="0 0 36 36">
+                                        <path
+                                            d="M18 2.0845
+                                                a 15.9155 15.9155 0 0 1 0 31.831
+                                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                                            fill="none"
+                                            stroke="#E5E7EB"
+                                            stroke-width="3"
+                                        />
+                                        <path
+                                            class="progress-ring__circle"
+                                            stroke-dasharray="0, 100"
+                                            d="M18 2.0845
+                                                a 15.9155 15.9155 0 0 1 0 31.831
+                                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                                            fill="none"
+                                            stroke="#4F46E5"
+                                            stroke-width="3"
+                                        />
+                                    </svg>
+                                    <div class="absolute inset-0 flex items-center justify-center">
+                                        <span class="text-xs font-bold text-gray-900">0%</span>
+                                    </div>
+                                </div>
+                                <div class="ml-3">
+                                    <span class="text-xs font-medium text-gray-500">Score</span>
+                                    <p class="text-sm font-medium text-gray-900">Not taken</p>
+                                </div>
+                            </div>
+                            <span class="badge bg-gray-100 text-gray-800">Pending</span>
+                        </div>
+                        <div class="mt-4">
+                            <button class="w-full bg-primary hover:bg-indigo-700 text-white py-2 px-4 rounded-md text-sm font-medium">
+                                Start Exam
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Microsoft PL-300 Section -->
+        <div class="mt-12">
+            <h2 class="text-xl font-bold text-gray-900 mb-6">Microsoft Power BI Data Analyst (PL-300)</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- PL-300 Exam Card -->
+                <div class="exam-card bg-white rounded-lg shadow overflow-hidden border border-gray-200">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-lg font-medium text-gray-900">PL-300 Exam #1</h3>
+                                <p class="mt-1 text-sm text-gray-500">30 questions • 60 minutes</p>
+                            </div>
+                            <div>
+                                <span class="badge bg-green-100 text-green-800">Free</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="relative w-12 h-12">
+                                    <svg class="w-full h-full" viewBox="0 0 36 36">
+                                        <path
+                                            d="M18 2.0845
+                                                a 15.9155 15.9155 0 0 1 0 31.831
+                                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                                            fill="none"
+                                            stroke="#E5E7EB"
+                                            stroke-width="3"
+                                        />
+                                        <path
+                                            class="progress-ring__circle"
+                                            stroke-dasharray="76, 100"
+                                            d="M18 2.0845
+                                                a 15.9155 15.9155 0 0 1 0 31.831
+                                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                                            fill="none"
+                                            stroke="#EF4444"
+                                            stroke-width="3"
+                                        />
+                                    </svg>
+                                    <div class="absolute inset-0 flex items-center justify-center">
+                                        <span class="text-xs font-bold text-gray-900">76%</span>
+                                    </div>
+                                </div>
+                                <div class="ml-3">
+                                    <span class="text-xs font-medium text-gray-500">Score</span>
+                                    <p class="text-sm font-medium text-gray-900">22.8/30</p>
+                                </div>
+                            </div>
+                            <span class="badge bg-red-100 text-red-800">Failed</span>
+                        </div>
+                        <div class="mt-4">
+                            <button class="w-full bg-primary hover:bg-indigo-700 text-white py-2 px-4 rounded-md text-sm font-medium">
+                                Retake Exam
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white mt-12">
+        <div class="max-w-7xl mx-auto py-12 px-4 overflow-hidden sm:px-6 lg:px-8">
+            <nav class="-mx-5 -my-2 flex flex-wrap justify-center" aria-label="Footer">
+                <div class="px-5 py-2">
+                    <a href="#" class="text-base text-gray-500 hover:text-gray-900">About</a>
+                </div>
+                <div class="px-5 py-2">
+                    <a href="#" class="text-base text-gray-500 hover:text-gray-900">Blog</a>
+                </div>
+                <div class="px-5 py-2">
+                    <a href="#" class="text-base text-gray-500 hover:text-gray-900">Jobs</a>
+                </div>
+                <div class="px-5 py-2">
+                    <a href="#" class="text-base text-gray-500 hover:text-gray-900">Press</a>
+                </div>
+                <div class="px-5 py-2">
+                    <a href="#" class="text-base text-gray-500 hover:text-gray-900">Accessibility</a>
+                </div>
+                <div class="px-5 py-2">
+                    <a href="#" class="text-base text-gray-500 hover:text-gray-900">Partners</a>
+                </div>
+            </nav>
+            <div class="mt-8 flex justify-center space-x-6">
+                <a href="#" class="text-gray-400 hover:text-gray-500">
+                    <span class="sr-only">Facebook</span>
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-gray-500">
+                    <span class="sr-only">Twitter</span>
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-gray-500">
+                    <span class="sr-only">LinkedIn</span>
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-gray-500">
+                    <span class="sr-only">GitHub</span>
+                    <i class="fab fa-github"></i>
+                </a>
+            </div>
+            <p class="mt-8 text-center text-base text-gray-400">
+                &copy; 2023 CertPrep. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple script to handle the exam card interactions
+        document.addEventListener('DOMContentLoaded', function() {
+            const examCards = document.querySelectorAll('.exam-card');
+            const examButtons = document.querySelectorAll('.exam-card button');
+            
+            examCards.forEach(card => {
+                card.addEventListener('click', function(e) {
+                    // If the click wasn't on a button inside the card
+                    if (!e.target.closest('button')) {
+                        // You could add a more detailed view here
+                        console.log('Exam clicked: ', this.querySelector('h3').textContent);
+                    }
+                });
+            });
+
+            examButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const examTitle = this.closest('.exam-card').querySelector('h3').textContent;
+                    const action = this.textContent.trim();
+                    alert(`${action} ${examTitle}`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
