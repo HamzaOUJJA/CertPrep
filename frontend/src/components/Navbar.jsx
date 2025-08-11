@@ -29,7 +29,7 @@ const Navbar = () => {
                             </div>
                         </div>
                         <div className="hidden sm:ml-6 sm:flex sm:items-center">
-                            {user ?(
+                            { user ?(
                                 <div>
                                     <h1 className='text-sm font-medium'>{user?.fullName ?? user?.username ?? "Guest"}</h1>
                                     <p className='text-xs text-gray-500'>
